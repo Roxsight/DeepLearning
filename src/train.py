@@ -11,7 +11,7 @@ import yaml
 from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_score
 from sklearn.metrics import roc_auc_score, roc_curve
 
-from src.model import FusionModel, get_loss
+from src.model import build_model, get_loss
 
 
 def set_seed(seed):
@@ -33,6 +33,7 @@ class DummyData(torch.utils.data.Dataset):
         return {
             'frames': torch.randn(self.T, 3, 224, 224),
             'mel': torch.randn(128, 200),
+            'wave': torch.randn(32000) * 0.1,
             'label': i % 2,
             'category': ['ARVR', 'AFVF'][i % 2],
             'video_id': 'v' + str(i),
@@ -48,6 +49,12 @@ def get_loaders(cfg, dummy):
         return loaders
     from src.data.loader import build_loaders
     return build_loaders(cfg['splits'], cfg['batch_size'], cfg['num_workers'])
+
+
+def run_model(model, batch, device):
+    if getattr(model, 'needs_wave', False):
+        return model(None, None, batch['wave'].to(device))
+    return model(batch['frames'].to(device), batch['mel'].to(device))
 
 
 def get_eer(y, p):
@@ -85,7 +92,7 @@ def evaluate(model, loader, device, amp):
     cats = {}
     for batch in loader:
         with torch.autocast(device_type=device.type, dtype=torch.float16, enabled=amp):
-            out = model(batch['frames'].to(device), batch['mel'].to(device))
+            out = run_model(model, batch, device)
         probs = torch.sigmoid(out['logit'].float()).cpu()
         u = out['u_bar'].float().cpu()
         g = out['g'].float().mean(1).cpu()
@@ -153,21 +160,22 @@ def main():
     amp = bool(cfg['amp']) and device.type == 'cuda'
     tag = '%s_s%d' % (cfg['method'], args.seed)
 
-    model = FusionModel(d=cfg['d'], d_proj=cfg['d_proj'], T=cfg['T'], heads=cfg['heads'], r=cfg['r'],
-                        dropout=cfg['dropout'], backbone=cfg['backbone'],
-                        pretrained=cfg['pretrained'] and not args.dummy,
-                        freeze_visual=cfg['freeze_visual'], use_gate=cfg['use_gate']).to(device)
+    model = build_model(cfg, pretrained=cfg['pretrained'] and not args.dummy).to(device)
     loaders = get_loaders(cfg, args.dummy)
 
-    video_params = list(model.video.backbone.parameters())
-    audio_params = list(model.audio.parameters())
+    if hasattr(model, 'video'):
+        video_params = list(model.video.backbone.parameters())
+        audio_params = list(model.audio.parameters())
+    else:
+        video_params = []
+        audio_params = []
     used = set(id(p) for p in video_params + audio_params)
     new_params = [p for p in model.parameters() if id(p) not in used]
-    optimizer = torch.optim.AdamW([
-        {'params': video_params, 'lr': cfg['lr_visual']},
-        {'params': audio_params, 'lr': cfg['lr_audio']},
-        {'params': new_params, 'lr': cfg['lr_new']},
-    ], weight_decay=cfg['weight_decay'])
+    groups = [{'params': new_params, 'lr': cfg['lr_new']}]
+    if video_params:
+        groups.append({'params': video_params, 'lr': cfg['lr_visual']})
+        groups.append({'params': audio_params, 'lr': cfg['lr_audio']})
+    optimizer = torch.optim.AdamW(groups, weight_decay=cfg['weight_decay'])
 
     epochs = cfg['warmup_epochs'] + cfg['joint_epochs']
     total_steps = max(1, epochs * math.ceil(len(loaders['train']) / cfg['accum']))
@@ -187,7 +195,7 @@ def main():
     os.makedirs('results/ckpt', exist_ok=True)
 
     for epoch in range(epochs):
-        if not cfg['freeze_visual']:
+        if hasattr(model, 'video') and not cfg['freeze_visual']:
             model.video.set_trainable(epoch >= cfg['warmup_epochs'])
         model.train()
         optimizer.zero_grad()
@@ -199,9 +207,11 @@ def main():
         for i, batch in enumerate(loaders['train']):
             y = torch.as_tensor(batch['label']).float().to(device)
             with torch.autocast(device_type=device.type, dtype=torch.float16, enabled=amp):
-                out = model(batch['frames'].to(device), batch['mel'].to(device))
+                out = run_model(model, batch, device)
             loss, parts = get_loss(out, y, cfg['lam'], cfg['tau'], cfg['delta'],
                                    cfg['pos_weight'], use_cons=cfg['lam'] > 0, mu=cfg.get('mu', 0.0))
+            if hasattr(model, 'aux_loss'):
+                loss = loss + cfg.get('aux', 1.0) * model.aux_loss(out, y, batch['category'])
             scaler.scale(loss / cfg['accum']).backward()
             if (i + 1) % cfg['accum'] == 0 or i + 1 == n_batches:
                 scaler.unscale_(optimizer)

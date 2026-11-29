@@ -10,8 +10,8 @@ import torch
 import yaml
 
 from src.data.loader import build_loaders
-from src.model import FusionModel
-from src.train import get_metrics, save_preds, log_runs
+from src.model import build_model
+from src.train import run_model, get_metrics, save_preds, log_runs
 
 
 def main():
@@ -33,9 +33,7 @@ def main():
 
     device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
     amp = bool(cfg['amp']) and device.type == 'cuda'
-    model = FusionModel(d=cfg['d'], d_proj=cfg['d_proj'], T=cfg['T'], heads=cfg['heads'], r=cfg['r'],
-                        dropout=cfg['dropout'], backbone=cfg['backbone'], pretrained=False,
-                        freeze_visual=False, use_gate=cfg['use_gate']).to(device)
+    model = build_model(cfg, pretrained=False).to(device)
     model.load_state_dict(torch.load(args.ckpt, map_location=device), strict=False)
     model.eval()
 
@@ -48,7 +46,7 @@ def main():
     with torch.no_grad():
         for batch in loader:
             with torch.autocast(device_type=device.type, dtype=torch.float16, enabled=amp):
-                out = model(batch['frames'].to(device), batch['mel'].to(device))
+                out = run_model(model, batch, device)
             p_fake = torch.sigmoid(out['logit'].float()).cpu()
             u = out['u_bar'].float().cpu()
             g = out['g'].float().mean(1).cpu()

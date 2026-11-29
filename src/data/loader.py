@@ -85,6 +85,7 @@ class ModelDataset(Dataset):
         return {
             'frames': frames,
             'mel': mel,
+            'wave': item['audio'],
             'label': int(meta['label']),
             'category': CATEGORY.get(key, meta['category']),
             'video_id': video_id,
