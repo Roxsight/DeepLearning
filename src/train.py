@@ -87,7 +87,7 @@ def evaluate(model, loader, device, amp):
         with torch.autocast(device_type=device.type, dtype=torch.float16, enabled=amp):
             out = model(batch['frames'].to(device), batch['mel'].to(device))
         probs = torch.sigmoid(out['logit'].float()).cpu()
-        u = out['u'].float().mean(1).cpu()
+        u = out['u_bar'].float().cpu()
         g = out['g'].float().mean(1).cpu()
         for i, vid in enumerate(batch['video_id']):
             scores[vid].append(probs[i].item())
@@ -193,6 +193,7 @@ def main():
         optimizer.zero_grad()
         total_cls = 0.0
         total_cons = 0.0
+        total_mil = 0.0
         n_batches = len(loaders['train'])
 
         for i, batch in enumerate(loaders['train']):
@@ -200,7 +201,7 @@ def main():
             with torch.autocast(device_type=device.type, dtype=torch.float16, enabled=amp):
                 out = model(batch['frames'].to(device), batch['mel'].to(device))
             loss, parts = get_loss(out, y, cfg['lam'], cfg['tau'], cfg['delta'],
-                                   cfg['pos_weight'], use_cons=cfg['lam'] > 0)
+                                   cfg['pos_weight'], use_cons=cfg['lam'] > 0, mu=cfg.get('mu', 0.0))
             scaler.scale(loss / cfg['accum']).backward()
             if (i + 1) % cfg['accum'] == 0 or i + 1 == n_batches:
                 scaler.unscale_(optimizer)
@@ -211,14 +212,15 @@ def main():
                 scheduler.step()
             total_cls += parts['cls']
             total_cons += parts['cons']
+            total_mil += parts['mil']
 
         metrics, rows = evaluate(model, loaders['val'], device, amp)
         if math.isnan(metrics['auc']):
             score = -total_cls / n_batches
         else:
             score = metrics['auc']
-        print('epoch %d/%d cls %.4f cons %.4f | val auc %.4f acc %.4f | %s' % (
-            epoch + 1, epochs, total_cls / n_batches, total_cons / n_batches,
+        print('epoch %d/%d cls %.4f cons %.4f mil %.4f | val auc %.4f acc %.4f | %s' % (
+            epoch + 1, epochs, total_cls / n_batches, total_cons / n_batches, total_mil / n_batches,
             metrics['auc'], metrics['accuracy'], gate_report(rows)), flush=True)
         if score > best_score:
             best_score = score

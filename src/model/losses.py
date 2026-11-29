@@ -17,7 +17,7 @@ def cons_loss(pv, pa, labels, tau=0.07, delta=2):
     return -logp.diagonal(dim1=1, dim2=2).mean()
 
 
-def get_loss(out, labels, lam=0.5, tau=0.07, delta=2, pos_weight=None, use_cons=True):
+def get_loss(out, labels, lam=0.5, tau=0.07, delta=2, pos_weight=None, use_cons=True, mu=0.0):
     labels = labels.float()
     pw = None
     if pos_weight is not None:
@@ -27,5 +27,9 @@ def get_loss(out, labels, lam=0.5, tau=0.07, delta=2, pos_weight=None, use_cons=
         l_cons = cons_loss(out['pv'], out['pa'], labels, tau, delta)
     else:
         l_cons = l_cls.new_zeros(())
-    loss = l_cls + lam * l_cons
-    return loss, {'cls': l_cls.item(), 'cons': float(l_cons.detach())}
+    if mu > 0:
+        l_mil = F.binary_cross_entropy_with_logits(out['mil_logit'].float(), labels)
+    else:
+        l_mil = l_cls.new_zeros(())
+    loss = l_cls + lam * l_cons + mu * l_mil
+    return loss, {'cls': l_cls.item(), 'cons': float(l_cons.detach()), 'mil': float(l_mil.detach())}

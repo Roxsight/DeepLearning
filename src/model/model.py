@@ -21,6 +21,8 @@ class FusionModel(nn.Module):
         self.attn_a = nn.MultiheadAttention(d, heads, dropout=dropout, batch_first=True)
         self.alpha = nn.Parameter(torch.tensor(float(alpha_init)))
         self.beta = nn.Parameter(torch.tensor(float(beta_init)))
+        self.mil_w = nn.Parameter(torch.tensor(10.0))
+        self.mil_b = nn.Parameter(torch.tensor(-5.0))
         self.head = nn.Sequential(
             nn.Linear(2 * d + 1, d),
             nn.GELU(),
@@ -52,4 +54,6 @@ class FusionModel(nn.Module):
         u_bar = (torch.logsumexp(self.r * u, dim=1) - math.log(self.T)) / self.r
         h = torch.cat([z.mean(dim=1), u_bar.unsqueeze(-1)], dim=-1)
         logit = self.head(h).squeeze(-1)
-        return {'logit': logit, 'u': u, 's': s, 'g': g.squeeze(-1), 'pv': pv, 'pa': pa}
+        mil_logit = F.softplus(self.mil_w) * u_bar + self.mil_b
+        return {'logit': logit, 'u': u, 's': s, 'g': g.squeeze(-1), 'pv': pv, 'pa': pa,
+                'u_bar': u_bar, 'mil_logit': mil_logit}

@@ -1,0 +1,9 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+epoch 1/6 cls 0.5244 cons 1.4402 mil 0.5205 | val auc 0.9454 acc 0.8840 | u real 0.394 fake 0.763 | gate real 0.399 fake 0.729
+epoch 2/6 cls 0.1977 cons 1.4378 mil 0.1885 | val auc 0.9928 acc 0.9490 | u real 0.235 fake 0.892 | gate real 0.272 fake 0.818
+epoch 3/6 cls 0.0612 cons 1.4179 mil 0.0627 | val auc 0.9966 acc 0.9750 | u real 0.112 fake 0.897 | gate real 0.180 fake 0.806
+epoch 4/6 cls 0.0122 cons 1.4266 mil 0.0250 | val auc 0.9983 acc 0.9840 | u real 0.169 fake 0.944 | gate real 0.212 fake 0.845
+epoch 5/6 cls 0.0035 cons 1.3637 mil 0.0178 | val auc 0.9983 acc 0.9820 | u real 0.195 fake 0.939 | gate real 0.227 fake 0.841
+epoch 6/6 cls 0.0005 cons 1.3224 mil 0.0190 | val auc 0.9982 acc 0.9830 | u real 0.205 fake 0.938 | gate real 0.234 fake 0.841
+val {'accuracy': 0.984, 'precision': 0.9816, 'recall': 0.9973, 'f1': 0.9894, 'auc': 0.9983, 'eer': 0.0207}
+test {'accuracy': 0.991, 'precision': 0.9894, 'recall': 0.9987, 'f1': 0.994, 'auc': 0.9991, 'eer': 0.012}

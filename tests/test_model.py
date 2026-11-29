@@ -52,3 +52,18 @@ def test_no_gate():
     model = make_model(use_gate=False)
     frames, mel = make_batch(2)
     assert model(frames, mel)['g'].min() == 1.0
+
+
+def test_mil_loss_direction():
+    model = make_model()
+    frames, mel = make_batch()
+    out = model(frames, mel)
+    assert out['u_bar'].shape == (4,)
+    y = torch.tensor([0., 1., 0., 1.])
+    loss, parts = get_loss(out, y, mu=0.5)
+    loss.backward()
+    assert parts['mil'] > 0
+    assert model.mil_w.grad is not None
+    hi = torch.nn.functional.softplus(model.mil_w) * 0.9 + model.mil_b
+    lo = torch.nn.functional.softplus(model.mil_w) * 0.1 + model.mil_b
+    assert hi > lo

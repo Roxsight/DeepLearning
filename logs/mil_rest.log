@@ -1,0 +1,67 @@
+Sun Nov 29 11:15:50 AM +04 2026
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+epoch 1/6 cls 0.5082 cons 1.4678 mil 0.4909 | val auc 0.9552 acc 0.8970 | u real 0.363 fake 0.764 | gate real 0.372 fake 0.731
+epoch 2/6 cls 0.2017 cons 1.4388 mil 0.1992 | val auc 0.9922 acc 0.9590 | u real 0.156 fake 0.868 | gate real 0.214 fake 0.797
+epoch 3/6 cls 0.0505 cons 1.4098 mil 0.0515 | val auc 0.9986 acc 0.9770 | u real 0.139 fake 0.929 | gate real 0.200 fake 0.839
+epoch 4/6 cls 0.0094 cons 1.4094 mil 0.0234 | val auc 0.9992 acc 0.9850 | u real 0.154 fake 0.936 | gate real 0.204 fake 0.839
+epoch 5/6 cls 0.0013 cons 1.3723 mil 0.0197 | val auc 0.9993 acc 0.9860 | u real 0.197 fake 0.936 | gate real 0.229 fake 0.842
+epoch 6/6 cls 0.0018 cons 1.3402 mil 0.0220 | val auc 0.9992 acc 0.9850 | u real 0.200 fake 0.933 | gate real 0.231 fake 0.839
+val {'accuracy': 0.986, 'precision': 0.9842, 'recall': 0.9973, 'f1': 0.9907, 'auc': 0.9993, 'eer': 0.0153}
+test {'accuracy': 0.988, 'precision': 0.9894, 'recall': 0.9947, 'f1': 0.992, 'auc': 0.9989, 'eer': 0.0133}
+Sun Nov 29 11:49:30 AM +04 2026
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+epoch 1/6 cls 0.5127 cons 1.4537 mil 0.4935 | val auc 0.9291 acc 0.7570 | u real 0.330 fake 0.592 | gate real 0.339 fake 0.582
+Sun Nov 29 12:34:16 PM +04 2026
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+epoch 1/6 cls 0.5127 cons 1.4537 mil 0.4935 | val auc 0.9291 acc 0.7570 | u real 0.330 fake 0.592 | gate real 0.339 fake 0.582
+epoch 2/6 cls 0.2498 cons 1.4153 mil 0.2395 | val auc 0.9908 acc 0.9560 | u real 0.231 fake 0.890 | gate real 0.270 fake 0.815
+epoch 3/6 cls 0.0594 cons 1.4150 mil 0.0629 | val auc 0.9975 acc 0.9790 | u real 0.128 fake 0.925 | gate real 0.192 fake 0.831
+epoch 4/6 cls 0.0101 cons 1.3785 mil 0.0231 | val auc 0.9982 acc 0.9870 | u real 0.151 fake 0.942 | gate real 0.205 fake 0.842
+epoch 5/6 cls 0.0020 cons 1.4042 mil 0.0173 | val auc 0.9982 acc 0.9870 | u real 0.172 fake 0.941 | gate real 0.213 fake 0.840
+Sun Nov 29 02:08:27 PM +04 2026
+Sun Nov 29 02:08:29 PM +04 2026
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+epoch 1/6 cls 0.5127 cons 1.4537 mil 0.4935 | val auc 0.9291 acc 0.7570 | u real 0.330 fake 0.592 | gate real 0.339 fake 0.582
+epoch 2/6 cls 0.2498 cons 1.4153 mil 0.2395 | val auc 0.9908 acc 0.9560 | u real 0.231 fake 0.890 | gate real 0.270 fake 0.815
+epoch 3/6 cls 0.0594 cons 1.4150 mil 0.0629 | val auc 0.9975 acc 0.9790 | u real 0.128 fake 0.925 | gate real 0.192 fake 0.831
+epoch 4/6 cls 0.0101 cons 1.3785 mil 0.0231 | val auc 0.9982 acc 0.9870 | u real 0.151 fake 0.942 | gate real 0.205 fake 0.842
+epoch 5/6 cls 0.0020 cons 1.4042 mil 0.0173 | val auc 0.9982 acc 0.9870 | u real 0.172 fake 0.941 | gate real 0.213 fake 0.840
+epoch 6/6 cls 0.0017 cons 1.3770 mil 0.0179 | val auc 0.9981 acc 0.9860 | u real 0.189 fake 0.943 | gate real 0.224 fake 0.843
+val {'accuracy': 0.987, 'precision': 0.9907, 'recall': 0.992, 'f1': 0.9913, 'auc': 0.9982, 'eer': 0.02}
+test {'accuracy': 0.987, 'precision': 0.9894, 'recall': 0.9933, 'f1': 0.9914, 'auc': 0.9987, 'eer': 0.02}
+Sun Nov 29 02:42:42 PM +04 2026
+epoch 1/6 cls 0.5161 cons 1.4430 mil 0.5148 | val auc 0.9534 acc 0.8870 | u real 0.345 fake 0.720 | gate real 1.000 fake 1.000
+epoch 2/6 cls 0.2059 cons 1.4383 mil 0.2010 | val auc 0.9933 acc 0.9640 | u real 0.200 fake 0.881 | gate real 1.000 fake 1.000
+epoch 3/6 cls 0.0469 cons 1.4172 mil 0.0539 | val auc 0.9969 acc 0.9770 | u real 0.120 fake 0.901 | gate real 1.000 fake 1.000
+epoch 4/6 cls 0.0075 cons 1.4233 mil 0.0239 | val auc 0.9981 acc 0.9840 | u real 0.166 fake 0.923 | gate real 1.000 fake 1.000
+epoch 5/6 cls 0.0005 cons 1.3529 mil 0.0205 | val auc 0.9984 acc 0.9820 | u real 0.208 fake 0.929 | gate real 1.000 fake 1.000
+epoch 6/6 cls 0.0002 cons 1.3079 mil 0.0217 | val auc 0.9984 acc 0.9820 | u real 0.218 fake 0.930 | gate real 1.000 fake 1.000
+val {'accuracy': 0.982, 'precision': 0.9803, 'recall': 0.996, 'f1': 0.9881, 'auc': 0.9984, 'eer': 0.018}
+test {'accuracy': 0.988, 'precision': 0.9868, 'recall': 0.9973, 'f1': 0.992, 'auc': 0.9985, 'eer': 0.0167}
+Sun Nov 29 03:16:11 PM +04 2026
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+epoch 1/6 cls 0.5343 cons 0.0000 mil 0.5188 | val auc 0.9376 acc 0.8340 | u real 0.311 fake 0.670 | gate real 0.315 fake 0.610
+epoch 2/6 cls 0.1963 cons 0.0000 mil 0.1983 | val auc 0.9898 acc 0.9620 | u real 0.160 fake 0.839 | gate real 0.214 fake 0.771
+epoch 3/6 cls 0.0606 cons 0.0000 mil 0.0627 | val auc 0.9965 acc 0.9730 | u real 0.090 fake 0.869 | gate real 0.168 fake 0.786
+epoch 4/6 cls 0.0068 cons 0.0000 mil 0.0205 | val auc 0.9980 acc 0.9810 | u real 0.099 fake 0.932 | gate real 0.175 fake 0.832
+epoch 5/6 cls 0.0010 cons 0.0000 mil 0.0127 | val auc 0.9984 acc 0.9830 | u real 0.104 fake 0.953 | gate real 0.175 fake 0.845
+epoch 6/6 cls 0.0002 cons 0.0000 mil 0.0100 | val auc 0.9985 acc 0.9810 | u real 0.107 fake 0.955 | gate real 0.177 fake 0.846
+val {'accuracy': 0.981, 'precision': 0.979, 'recall': 0.996, 'f1': 0.9874, 'auc': 0.9985, 'eer': 0.0187}
+test {'accuracy': 0.99, 'precision': 0.9907, 'recall': 0.996, 'f1': 0.9934, 'auc': 0.9995, 'eer': 0.0073}
+1000 videos, 7.8 windows per video on average
+proposed_mil_slidemax {'accuracy': 0.958, 'precision': 0.947, 'recall': 1.0, 'f1': 0.9728, 'auc': 0.9985, 'eer': 0.0127}
+proposed_mil_slidemean {'accuracy': 0.987, 'precision': 0.9894, 'recall': 0.9933, 'f1': 0.9914, 'auc': 0.9938, 'eer': 0.028}
+1000 videos, 7.8 windows per video on average
+proposed_mil_slidemax {'accuracy': 0.924, 'precision': 0.908, 'recall': 1.0, 'f1': 0.9518, 'auc': 0.9986, 'eer': 0.0133}
+proposed_mil_slidemean {'accuracy': 0.983, 'precision': 0.9893, 'recall': 0.988, 'f1': 0.9887, 'auc': 0.9915, 'eer': 0.0193}
+1000 videos, 7.8 windows per video on average
+proposed_mil_slidemax {'accuracy': 0.953, 'precision': 0.941, 'recall': 1.0, 'f1': 0.9696, 'auc': 0.9977, 'eer': 0.0193}
+proposed_mil_slidemean {'accuracy': 0.972, 'precision': 0.9892, 'recall': 0.9733, 'f1': 0.9812, 'auc': 0.9912, 'eer': 0.0387}
+1000 videos, 7.8 windows per video on average
+no_gate_mil_slidemax {'accuracy': 0.89, 'precision': 0.8721, 'recall': 1.0, 'f1': 0.9317, 'auc': 0.9965, 'eer': 0.0247}
+no_gate_mil_slidemean {'accuracy': 0.971, 'precision': 0.9813, 'recall': 0.98, 'f1': 0.9807, 'auc': 0.9887, 'eer': 0.0473}
+1000 videos, 7.8 windows per video on average
+no_cons_mil_slidemax {'accuracy': 0.984, 'precision': 0.9791, 'recall': 1.0, 'f1': 0.9894, 'auc': 0.9992, 'eer': 0.006}
+no_cons_mil_slidemean {'accuracy': 0.987, 'precision': 0.9907, 'recall': 0.992, 'f1': 0.9913, 'auc': 0.9984, 'eer': 0.0113}
+Sun Nov 29 04:11:27 PM +04 2026
+ALL DONE

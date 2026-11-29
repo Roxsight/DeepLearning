@@ -36,7 +36,7 @@ def main():
     model = FusionModel(d=cfg['d'], d_proj=cfg['d_proj'], T=cfg['T'], heads=cfg['heads'], r=cfg['r'],
                         dropout=cfg['dropout'], backbone=cfg['backbone'], pretrained=False,
                         freeze_visual=False, use_gate=cfg['use_gate']).to(device)
-    model.load_state_dict(torch.load(args.ckpt, map_location=device))
+    model.load_state_dict(torch.load(args.ckpt, map_location=device), strict=False)
     model.eval()
 
     loader = build_loaders(args.splits, cfg['batch_size'], cfg['num_workers'], processed_root=args.processed)['test']
@@ -50,7 +50,7 @@ def main():
             with torch.autocast(device_type=device.type, dtype=torch.float16, enabled=amp):
                 out = model(batch['frames'].to(device), batch['mel'].to(device))
             p_fake = torch.sigmoid(out['logit'].float()).cpu()
-            u = out['u'].float().mean(1).cpu()
+            u = out['u_bar'].float().cpu()
             g = out['g'].float().mean(1).cpu()
             for i, vid in enumerate(batch['video_id']):
                 probs[vid].append(p_fake[i].item())
