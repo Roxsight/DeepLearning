@@ -1,0 +1,9 @@
+type,path,filename
+RealVideo-RealAudio,FakeAVCeleb/dev,068006.mp4
+RealVideo-RealAudio,FakeAVCeleb/dev,109036.mp4
+RealVideo-FakeAudio,FakeAVCeleb/dev,117799.mp4
+RealVideo-FakeAudio,FakeAVCeleb/dev,124074.mp4
+FakeVideo-RealAudio,FakeAVCeleb/dev,067964.mp4
+FakeVideo-RealAudio,FakeAVCeleb/dev,036014.mp4
+FakeVideo-FakeAudio,FakeAVCeleb/dev,035611.mp4
+FakeVideo-FakeAudio,FakeAVCeleb/dev,099733.mp4

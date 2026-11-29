@@ -275,3 +275,15 @@ unseen_plain,0,test,recall,0.956000
 unseen_plain,0,test,f1,0.972863
 unseen_plain,0,test,auc,0.992285
 unseen_plain,0,test,eer,0.036667
+avh_align,0,val,accuracy,0.799000
+avh_align,0,val,precision,0.922958
+avh_align,0,val,recall,0.798667
+avh_align,0,val,f1,0.856326
+avh_align,0,val,auc,0.873003
+avh_align,0,val,eer,0.200667
+avh_align,0,test,accuracy,0.787000
+avh_align,0,test,precision,0.907436
+avh_align,0,test,recall,0.797333
+avh_align,0,test,f1,0.848829
+avh_align,0,test,auc,0.855995
+avh_align,0,test,eer,0.227333
