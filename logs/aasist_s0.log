@@ -1,0 +1,12 @@
+/home/abhinav-aghosh/Project/DeepLearning/dl_repo_member2/repo/.venv/lib/python3.14/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+/home/abhinav-aghosh/Project/DeepLearning/dl_repo_member2/repo/src/train.py:222: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  scheduler.step()
+epoch 1/6 cls 1.7133 cons 0.0000 mil 0.0000 | val auc 0.9796 acc 0.7990 | u real 0.000 fake 0.000 | gate real 0.000 fake 0.000
+epoch 2/6 cls 0.3849 cons 0.0000 mil 0.0000 | val auc 0.9939 acc 0.9520 | u real 0.000 fake 0.000 | gate real 0.000 fake 0.000
+epoch 3/6 cls 0.3107 cons 0.0000 mil 0.0000 | val auc 0.9953 acc 0.9760 | u real 0.000 fake 0.000 | gate real 0.000 fake 0.000
+epoch 4/6 cls 0.2807 cons 0.0000 mil 0.0000 | val auc 0.9962 acc 0.9640 | u real 0.000 fake 0.000 | gate real 0.000 fake 0.000
+epoch 5/6 cls 0.2525 cons 0.0000 mil 0.0000 | val auc 0.9962 acc 0.9780 | u real 0.000 fake 0.000 | gate real 0.000 fake 0.000
+epoch 6/6 cls 0.2087 cons 0.0000 mil 0.0000 | val auc 0.9958 acc 0.9530 | u real 0.000 fake 0.000 | gate real 0.000 fake 0.000
+val {'accuracy': 0.964, 'precision': 1.0, 'recall': 0.952, 'f1': 0.9754, 'auc': 0.9962, 'eer': 0.0147}
+test {'accuracy': 0.973, 'precision': 0.9986, 'recall': 0.9653, 'f1': 0.9817, 'auc': 0.9974, 'eer': 0.0153}

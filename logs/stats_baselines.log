@@ -1,0 +1,42 @@
+95% bootstrap confidence intervals
+  proposed_mil_s0_test             AUC 0.9991 [0.9977, 0.9999]  EER 0.0120 [0.0040, 0.0197]
+  proposed_mil_s1_test             AUC 0.9989 [0.9972, 0.9998]  EER 0.0133 [0.0033, 0.0211]
+  proposed_mil_s2_test             AUC 0.9987 [0.9973, 0.9997]  EER 0.0200 [0.0079, 0.0289]
+  proposed_mil_slidemax_s0_test    AUC 0.9985 [0.9961, 0.9999]  EER 0.0127 [0.0053, 0.0240]
+  proposed_mil_slidemax_s1_test    AUC 0.9986 [0.9964, 0.9999]  EER 0.0133 [0.0039, 0.0227]
+  proposed_mil_slidemax_s2_test    AUC 0.9977 [0.9934, 0.9997]  EER 0.0193 [0.0093, 0.0298]
+  proposed_s0_test                 AUC 0.9977 [0.9951, 0.9994]  EER 0.0153 [0.0086, 0.0276]
+  proposed_slidemax_s0_test        AUC 0.9950 [0.9896, 0.9983]  EER 0.0280 [0.0165, 0.0444]
+  no_gate_mil_s0_test              AUC 0.9985 [0.9967, 0.9997]  EER 0.0167 [0.0072, 0.0323]
+  no_cons_mil_s0_test              AUC 0.9995 [0.9989, 1.0000]  EER 0.0073 [0.0019, 0.0152]
+  no_gate_mil_slidemax_s0_test     AUC 0.9965 [0.9934, 0.9986]  EER 0.0247 [0.0153, 0.0420]
+  no_cons_mil_slidemax_s0_test     AUC 0.9992 [0.9975, 1.0000]  EER 0.0060 [0.0007, 0.0209]
+  avh_align_s0_test                AUC 0.8560 [0.8268, 0.8846]  EER 0.2273 [0.1932, 0.2598]
+  aasist_s0_test                   AUC 0.9974 [0.9951, 0.9991]  EER 0.0153 [0.0073, 0.0237]
+  avacl_s0_test                    AUC 0.9944 [0.9887, 0.9979]  EER 0.0300 [0.0173, 0.0401]
+  mrdf_s0_test                     AUC 0.9962 [0.9899, 0.9996]  EER 0.0220 [0.0090, 0.0319]
+  aasist_slidemax_s0_test          AUC 0.8758 [0.8462, 0.9012]  EER 0.2293 [0.1895, 0.2600]
+  avacl_slidemax_s0_test           AUC 0.9728 [0.9598, 0.9841]  EER 0.0720 [0.0500, 0.0949]
+  mrdf_slidemax_s0_test            AUC 0.9945 [0.9865, 0.9991]  EER 0.0273 [0.0121, 0.0368]
+
+Paired bootstrap: AUC(A) - AUC(B) on the same videos
+  proposed_mil_s0_test           vs no_gate_mil_s0_test            [all, n=1000] diff +0.0006 [-0.0001, +0.0014] p=0.079
+  proposed_mil_s0_test           vs no_cons_mil_s0_test            [all, n=1000] diff -0.0005 [-0.0013, +0.0000] p=0.080
+  proposed_mil_s0_test           vs proposed_s0_test               [all, n=1000] diff +0.0014 [+0.0005, +0.0026] p=0.000
+  proposed_mil_slidemax_s0_test  vs no_gate_mil_slidemax_s0_test   [all, n=1000] diff +0.0020 [+0.0008, +0.0037] p=0.000
+  proposed_mil_slidemax_s0_test  vs no_cons_mil_slidemax_s0_test   [all, n=1000] diff -0.0007 [-0.0017, -0.0001] p=0.008
+  proposed_mil_slidemax_s0_test  vs proposed_slidemax_s0_test      [all, n=1000] diff +0.0035 [+0.0014, +0.0061] p=0.000
+  proposed_mil_slidemax_s0_test  vs avh_align_s0_test              [all, n=1000] diff +0.1425 [+0.1137, +0.1745] p=0.000
+  proposed_mil_s0_test           vs aasist_s0_test                 [all, n=1000] diff +0.0017 [-0.0004, +0.0041] p=0.136
+  proposed_mil_s0_test           vs avacl_s0_test                  [all, n=1000] diff +0.0047 [+0.0017, +0.0089] p=0.000
+  proposed_mil_s0_test           vs mrdf_s0_test                   [all, n=1000] diff +0.0028 [+0.0000, +0.0080] p=0.045
+  proposed_mil_s0_test           vs aasist_s0_test                 [ARVF, n=500] diff +0.0057 [+0.0006, +0.0121] p=0.021
+  proposed_mil_slidemax_s0_test  vs aasist_slidemax_s0_test        [all, n=1000] diff +0.1227 [+0.0945, +0.1540] p=0.000
+  proposed_mil_slidemax_s0_test  vs avacl_slidemax_s0_test         [all, n=1000] diff +0.0257 [+0.0154, +0.0374] p=0.000
+  proposed_mil_slidemax_s0_test  vs mrdf_slidemax_s0_test          [all, n=1000] diff +0.0040 [+0.0006, +0.0100] p=0.001
+  proposed_mil_slidemax_s0_test  vs aasist_slidemax_s0_test        [ARVF, n=500] diff +0.1232 [+0.0931, +0.1541] p=0.000
+  unseen_full_s0_test            vs unseen_plain_s0_test           [AFVR, n=500] diff +0.0059 [+0.0021, +0.0100] p=0.003
+  unseen_nocons_s0_test          vs unseen_plain_s0_test           [AFVR, n=500] diff +0.0075 [+0.0033, +0.0126] p=0.000
+  unseen_full_s0_test            vs unseen_nocons_s0_test          [AFVR, n=500] diff -0.0016 [-0.0039, +0.0003] p=0.102
+
+wrote results/stats.csv

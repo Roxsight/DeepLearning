@@ -1,0 +1,3 @@
+1000 videos, 7.8 windows per video on average
+avacl_slidemax {'accuracy': 0.864, 'precision': 0.8473, 'recall': 0.9987, 'f1': 0.9168, 'auc': 0.9728, 'eer': 0.072}
+avacl_slidemean {'accuracy': 0.921, 'precision': 0.9666, 'recall': 0.9267, 'f1': 0.9462, 'auc': 0.9614, 'eer': 0.0833}

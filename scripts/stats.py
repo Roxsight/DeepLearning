@@ -63,6 +63,8 @@ SINGLE = [
     'no_gate_mil_s0_test', 'no_cons_mil_s0_test',
     'no_gate_mil_slidemax_s0_test', 'no_cons_mil_slidemax_s0_test',
     'avh_align_s0_test',
+    'aasist_s0_test', 'avacl_s0_test', 'mrdf_s0_test',
+    'aasist_slidemax_s0_test', 'avacl_slidemax_s0_test', 'mrdf_slidemax_s0_test',
 ]
 
 PAIRS = [
@@ -73,6 +75,14 @@ PAIRS = [
     ('proposed_mil_slidemax_s0_test', 'no_cons_mil_slidemax_s0_test', None),
     ('proposed_mil_slidemax_s0_test', 'proposed_slidemax_s0_test', None),
     ('proposed_mil_slidemax_s0_test', 'avh_align_s0_test', None),
+    ('proposed_mil_s0_test', 'aasist_s0_test', None),
+    ('proposed_mil_s0_test', 'avacl_s0_test', None),
+    ('proposed_mil_s0_test', 'mrdf_s0_test', None),
+    ('proposed_mil_s0_test', 'aasist_s0_test', 'ARVF'),
+    ('proposed_mil_slidemax_s0_test', 'aasist_slidemax_s0_test', None),
+    ('proposed_mil_slidemax_s0_test', 'avacl_slidemax_s0_test', None),
+    ('proposed_mil_slidemax_s0_test', 'mrdf_slidemax_s0_test', None),
+    ('proposed_mil_slidemax_s0_test', 'aasist_slidemax_s0_test', 'ARVF'),
     ('unseen_full_s0_test', 'unseen_plain_s0_test', 'AFVR'),
     ('unseen_nocons_s0_test', 'unseen_plain_s0_test', 'AFVR'),
     ('unseen_full_s0_test', 'unseen_nocons_s0_test', 'AFVR'),
